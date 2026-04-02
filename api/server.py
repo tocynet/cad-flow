@@ -126,10 +126,16 @@ class CadQueryHandler(BaseHTTPRequestHandler):
         """コード内の出力パスを指定のパスに置換"""
         import re
 
-        # cq.exporters.export(..., "xxx.step") のパスを置換
-        pattern = r'cq\.exporters\.export\s*\(\s*([^,]+)\s*,\s*["\']([^"\']+)["\']\s*\)'
-        replacement = f'cq.exporters.export(\\1, "{output_path}")'
-        modified = re.sub(pattern, replacement, code)
+        # パターン1: cq.exporters.export(..., "xxx.step") - 文字列リテラル
+        pattern1 = r'cq\.exporters\.export\s*\(\s*([^,]+)\s*,\s*["\']([^"\']+)["\']\s*\)'
+        replacement1 = f'cq.exporters.export(\\1, "{output_path}")'
+        modified = re.sub(pattern1, replacement1, code)
+
+        # パターン2: cq.exporters.export(..., variable) - 変数
+        if modified == code:
+            pattern2 = r'cq\.exporters\.export\s*\(\s*([^,]+)\s*,\s*(\w+)\s*\)'
+            replacement2 = f'cq.exporters.export(\\1, "{output_path}")'
+            modified = re.sub(pattern2, replacement2, code)
 
         # 変更がなかった場合、コードの最後に export を追加
         if modified == code and "cq.exporters.export" not in code:

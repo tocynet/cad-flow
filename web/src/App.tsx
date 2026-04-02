@@ -147,6 +147,11 @@ function App() {
     }
   }
 
+  // Online 3D Viewer の埋め込み URL を生成
+  const viewerUrl = stepFileUrl
+    ? `http://localhost:8080/website/#model=${encodeURIComponent(stepFileUrl)}`
+    : null
+
   return (
     <div className="app">
       <header className="header">
@@ -208,28 +213,34 @@ function App() {
           </pre>
         </section>
 
-        {/* STEP ファイル */}
+        {/* 3D ビューア & STEP ダウンロード */}
         <section className="section">
           <h2>
-            4. STEP ファイル
+            4. 3D プレビュー
             {flowState === 'executing' && (
               <span className="loading"> STEP 生成中...</span>
             )}
           </h2>
           {stepFileUrl ? (
-            <div className="step-output">
-              <p>STEP ファイルが生成されました</p>
+            <div className="viewer-section">
+              <div className="viewer-container">
+                <iframe
+                  src={viewerUrl || ''}
+                  title="3D Viewer"
+                  className="viewer-iframe"
+                />
+              </div>
               <div className="button-row">
                 <a href={stepFileUrl} download className="download-button">
-                  ダウンロード (.step)
+                  STEP ダウンロード
                 </a>
                 <a
-                  href={`http://localhost:8080/website/#model=${encodeURIComponent(stepFileUrl)}`}
+                  href={viewerUrl || ''}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="view-button"
                 >
-                  3D ビューアで表示
+                  新規タブで開く
                 </a>
               </div>
             </div>
@@ -245,7 +256,7 @@ function App() {
             </div>
           ) : (
             <p className="placeholder">
-              （CadQuery を実行して STEP ファイルを生成します）
+              （CadQuery を実行して 3D モデルを表示します）
             </p>
           )}
         </section>
