@@ -222,3 +222,8 @@ button.secondary:hover {
   height: 100%;
   border: none;
 }
+
+.model-viewer {
+  width: 100%;
+  height: 100%;
+}

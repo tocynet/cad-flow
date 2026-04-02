@@ -8,6 +8,7 @@ import {
   extractCodeFromResponse,
   executeCadQuery,
 } from './api'
+import { ModelViewer } from './ModelViewer'
 
 type FlowState = 'input' | 'generating' | 'executing' | 'done'
 
@@ -142,12 +143,6 @@ function App() {
     }
   }
 
-  // Online 3D Viewer の埋め込み URL を生成
-  // 同一オリジンのプロキシ経由でアクセス
-  const viewerUrl = stepFileUrl
-    ? `/viewer/#model=${encodeURIComponent(window.location.origin + stepFileUrl)}`
-    : null
-
   return (
     <div className="app">
       <header className="header">
@@ -220,23 +215,11 @@ function App() {
           {stepFileUrl ? (
             <div className="viewer-section">
               <div className="viewer-container">
-                <iframe
-                  src={viewerUrl || ''}
-                  title="3D Viewer"
-                  className="viewer-iframe"
-                />
+                <ModelViewer modelUrl={stepFileUrl} />
               </div>
               <div className="button-row">
                 <a href={stepFileUrl} download className="download-button">
                   STEP ダウンロード
-                </a>
-                <a
-                  href={viewerUrl || ''}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="view-button"
-                >
-                  新規タブで開く
                 </a>
               </div>
             </div>
