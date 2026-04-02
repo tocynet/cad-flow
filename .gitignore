@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# Output
+output/
+
+# External repos (cloned)
+viewer/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store

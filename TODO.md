@@ -1,8 +1,24 @@
 # TODO
 
+## Phase 0: 自然言語 → CadQuery → STEP 生成
+
+### UI 構築
+- [ ] Vite + React でフロントエンド構築
+- [ ] 自然言語入力フォーム作成
+- [ ] 設計概要表示エリア作成
+- [ ] CadQuery コード表示エリア作成
+- [ ] STEP 生成・ダウンロード機能
+
+### バックエンド連携
+- [ ] sync_claude API との連携（自然言語 → 設計概要 → CadQuery）
+- [ ] CadQuery 実行環境セットアップ（Python）
+- [ ] STEP ファイル生成 API
+
+---
+
 ## Phase 1: パターンA（最短）- Online 3D Viewer セットアップ
 
-- [ ] Online 3D Viewer をローカルにセットアップ
+- [x] Online 3D Viewer をローカルにセットアップ
 - [ ] STEP ファイルを読み込む UI を作成
 - [ ] ビューアを Web ページに埋め込む
 
