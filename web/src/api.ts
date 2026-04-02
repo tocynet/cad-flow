@@ -1,6 +1,7 @@
 const API_BASE = 'http://localhost:53000/api'
 const WS_URL = 'ws://localhost:53000/ws'
-const CADQUERY_API = 'http://localhost:8081'
+// Vite proxy 経由でアクセス（同一オリジン）
+const CADQUERY_API = '/api/cadquery'
 
 export interface Session {
   id: string
@@ -135,6 +136,7 @@ export async function executeCadQuery(code: string): Promise<ExecuteResult> {
   return {
     success: true,
     filename: data.filename,
-    url: `${CADQUERY_API}${data.url}`,
+    // プロキシ経由の URL を返す（同一オリジン）
+    url: data.url,
   }
 }

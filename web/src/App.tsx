@@ -15,12 +15,11 @@ function App() {
   const [prompt, setPrompt] = useState('')
   const [designSummary, setDesignSummary] = useState('')
   const [cadQueryCode, setCadQueryCode] = useState('')
-  const [rawResponse, setRawResponse] = useState('')
   const [stepFileUrl, setStepFileUrl] = useState<string | null>(null)
+  const rawResponseRef = useRef('')
   const [flowState, setFlowState] = useState<FlowState>('input')
   const [error, setError] = useState<string | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
-  const sessionIdRef = useRef<string | null>(null)
 
   // WebSocket クリーンアップ
   useEffect(() => {
@@ -57,13 +56,12 @@ function App() {
     setFlowState('generating')
     setDesignSummary('')
     setCadQueryCode('')
-    setRawResponse('')
+    rawResponseRef.current = ''
     setStepFileUrl(null)
 
     try {
       // セッション作成
       const session = await createSession(`CadQuery - ${Date.now()}`)
-      sessionIdRef.current = session.id
 
       // WebSocket 接続
       wsRef.current = connectWebSocket(session.id, (data: unknown) => {
@@ -81,15 +79,12 @@ function App() {
                 .map((c) => c.text || '')
                 .join('')
 
-              setRawResponse((prev) => prev + textContent)
+              rawResponseRef.current += textContent
 
               // リアルタイムで設計概要とコードを抽出
-              setRawResponse((current) => {
-                const { designSummary: ds, cadQueryCode: code } = extractCodeFromResponse(current + textContent)
-                if (ds) setDesignSummary(ds)
-                if (code) setCadQueryCode(code)
-                return current
-              })
+              const { designSummary: ds, cadQueryCode: code } = extractCodeFromResponse(rawResponseRef.current)
+              if (ds) setDesignSummary(ds)
+              if (code) setCadQueryCode(code)
             }
           }
 
@@ -137,7 +132,7 @@ function App() {
     setPrompt('')
     setDesignSummary('')
     setCadQueryCode('')
-    setRawResponse('')
+    rawResponseRef.current = ''
     setStepFileUrl(null)
     setFlowState('input')
     setError(null)
@@ -148,8 +143,9 @@ function App() {
   }
 
   // Online 3D Viewer の埋め込み URL を生成
+  // 同一オリジンのプロキシ経由でアクセス
   const viewerUrl = stepFileUrl
-    ? `http://localhost:8080/website/#model=${encodeURIComponent(stepFileUrl)}`
+    ? `/viewer/#model=${encodeURIComponent(window.location.origin + stepFileUrl)}`
     : null
 
   return (
